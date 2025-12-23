@@ -1,23 +1,52 @@
-import { vValidator } from "@hono/valibot-validator";
 import { Hono } from "hono";
-import { number, object, string } from "valibot";
+import {
+  describeRoute,
+  resolver,
+  validator as vValidator,
+  openAPIRouteHandler,
+} from "hono-openapi";
+import * as v from "valibot";
 
-const schema = object({
-  name: string(),
-  age: number(),
+const querySchema = v.object({
+  name: v.optional(v.string()),
 });
+
+const responseSchema = v.string();
 
 const app = new Hono();
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
-});
-app.post("/author", vValidator("json", schema), (c) => {
-  const data = c.req.valid("json");
-  return c.json({
-    success: true,
-    message: `${data.name} is ${data.age}`,
-  });
-});
+app.get(
+  "/",
+  describeRoute({
+    description: "Say hello to the user",
+    responses: {
+      200: {
+        description: "Successful response",
+        content: {
+          "text/plain": { schema: resolver(responseSchema) },
+        },
+      },
+    },
+  }),
+  vValidator("query", querySchema),
+  (c) => {
+    const query = c.req.valid("query");
+    return c.text(`Hello ${query?.name ?? "Hono"}!`);
+  },
+);
+
+app.get(
+  "/openapi",
+  openAPIRouteHandler(app, {
+    documentation: {
+      info: {
+        title: "Hono API",
+        version: "1.0.0",
+        description: "Greeting API",
+      },
+      servers: [{ url: "http://localhost:8787", description: "Local Server" }],
+    },
+  }),
+);
 
 export default app;
