@@ -1,3 +1,4 @@
+import { swaggerUI } from "@hono/swagger-ui";
 import { Hono } from "hono";
 import {
   describeRoute,
@@ -44,9 +45,12 @@ app.get(
         version: "1.0.0",
         description: "Greeting API",
       },
+      // optional(?)
       servers: [{ url: "http://localhost:8787", description: "Local Server" }],
     },
   }),
 );
+
+app.get("/ui", swaggerUI({ url: "/openapi" }));
 
 export default app;
