@@ -2,14 +2,25 @@
   "name": "hono-openapi-valibot",
   "type": "module",
   "scripts": {
+    "prepare": "npx only-allow bun",
+    "preinstall": "lefthook install",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy --minify",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint-types": "oxlint --type-aware",
+    "check": "oxfmt && oxlint --type-aware"
   },
   "dependencies": {
     "hono": "^4.10.2"
   },
   "devDependencies": {
+    "lefthook": "^2.0.12",
+    "oxfmt": "^0.20.0",
+    "oxlint": "^1.35.0",
+    "oxlint-tsgolint": "^0.10.0",
     "wrangler": "^4.4.0"
   }
 }
