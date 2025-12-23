@@ -14,7 +14,10 @@
     "check": "oxfmt && oxlint --type-aware"
   },
   "dependencies": {
-    "hono": "^4.10.2"
+    "@hono/standard-validator": "^0.2.1",
+    "@hono/valibot-validator": "^0.6.1",
+    "hono": "^4.10.2",
+    "valibot": "^1.2.0"
   },
   "devDependencies": {
     "lefthook": "^2.0.12",
